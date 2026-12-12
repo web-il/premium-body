@@ -159,7 +159,7 @@ html[dir=rtl] .tile.mara:after{background:linear-gradient(270deg,rgba(19,19,28,.
 .t-c3 .art svg{width:62%;top:-16%}
 .mara .art svg{width:38%!important;top:-6%!important}
 .rent h2{font-size:clamp(30px,3.6vw,46px)}
-.fq form{position:sticky;top:100px}
+.fq form{position:relative;top:0;align-self:start;margin-top:34px}
 @media (max-width:1024px){.fq form{position:relative;top:0}}
 @media (max-width:640px){.mara p{max-width:none}.mara .art svg{opacity:.35}}
 /* why */
@@ -223,7 +223,7 @@ html[dir=rtl] .bc .bg.emb:after{background:linear-gradient(270deg,rgba(19,19,28,
 .feats li svg{color:var(--c1);width:22px;height:22px;margin-top:2px}
 
 /* faq + form */
-.fq{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start}
+.fq{display:grid;grid-template-columns:1fr 1fr;column-gap:50px;row-gap:0;align-items:start}.fqh{grid-column:1/-1}@media (max-width:1024px){.fq form{margin-top:40px}}
 .acc{margin-top:34px}
 .qa{border:1px solid var(--line);border-radius:18px;margin-bottom:12px;background:var(--card);overflow:hidden;transition:.3s}
 .qa.open{border-color:rgba(236,72,153,.4)}
@@ -499,9 +499,10 @@ dialog.lg::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(4px)}
 
 <section id="faq" style="padding-top:0">
   <div class="wrap fq">
-    <div>
+    <div class="fqh">
       <div class="k rv" data-t="q_k">Вопросы</div>
       <h2 class="rv" data-t="q_h">Часто спрашивают</h2>
+    </div>
       <div class="acc">
         <div class="qa rv"><button><span data-t="q1">Я новичок в спорте. Мне подойдёт?</span><svg class="i"><use href="#i-plus"/></svg></button><div class="ans"><p data-t="a1">Да. Многие начинают с нуля, а нагрузку подбирают под ваш уровень. Аэройога, например, подходит даже новичкам.</p></div></div>
         <div class="qa rv"><button><span data-t="q2">Есть ли занятия для детей?</span><svg class="i"><use href="#i-plus"/></svg></button><div class="ans"><p data-t="a2">Да, в студии есть тренировки для детей и уроки плавания. Напишите возраст ребёнка, и мы подскажем подходящую группу.</p></div></div>
@@ -511,12 +512,10 @@ dialog.lg::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(4px)}
         <div class="qa rv"><button><span data-t="q7">Есть ли занятия для мужчин?</span><svg class="i"><use href="#i-plus"/></svg></button><div class="ans"><p data-t="a7">Да, в Premium Body есть мужские и смешанные силовые тренировки, бассейн и персональные тренировки. Fit Lab — студия только для женщин.</p></div></div>
         <div class="qa rv"><button><span data-t="q5">Что взять с собой на тренировку?</span><svg class="i"><use href="#i-plus"/></svg></button><div class="ans"><p data-t="a5">Удобную спортивную одежду, воду и хорошее настроение. Для плавания — купальник, шапочку и полотенце.</p></div></div>
       </div>
-    </div>
     <form id="contact" class="rv" novalidate>
       <h3 data-t="fh">Записаться</h3>
       <p data-t="fp">Оставьте заявку, и вам ответят в WhatsApp.</p>
       <div class="f" id="fn"><label for="nm" data-t="l1">Ваше имя</label><input id="nm" autocomplete="name" aria-describedby="e1"><div class="e" id="e1" data-t="e1">Пожалуйста, введите имя</div></div>
-      <div class="f" id="fph"><label for="ph" data-t="l2">Телефон</label><input id="ph" type="tel" inputmode="tel" data-tp="pph" placeholder="05X-XXX-XXXX" autocomplete="tel" dir="ltr" aria-describedby="e2"><div class="e" id="e2" data-t="e2">Введите корректный номер</div></div>
       <div class="f"><label for="sv" data-t="l3">Что вас интересует</label>
         <select id="sv"><option>TRX</option><option>Yoga Fly</option><option data-t="o3">Силовые тренировки</option><option data-t="o9">Пилатес / Стретчинг</option><option>Strong Cycle</option><option data-t="o5">Бассейн и аквааэробика</option><option data-t="o10">Персональная тренировка</option><option data-t="o6">Тренировки для детей</option><option data-t="o7">Марафон «Похудин»</option><option data-t="o8">Аренда кабинета</option></select></div>
       <button class="btn" type="submit"><span data-t="send">Отправить заявку</span><svg class="i" style="width:20px;height:20px"><use href="#i-arrow"/></svg></button>
@@ -561,7 +560,7 @@ dialog.lg::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(4px)}
   <div class="lb" data-t="pv_b">
     <p>Сайт принадлежит фитнес-студиям Premium Body и Fit Lab (Алёна Бутовски, Ашдод). Мы бережно относимся к вашим данным и собираем только то, что нужно, чтобы ответить на вашу заявку.</p>
     <h3>Какие данные мы получаем</h3>
-    <ul><li>Имя, телефон и выбранное направление — только если вы сами заполнили форму записи.</li><li>Данные, которые вы пишете нам в WhatsApp или по телефону.</li></ul>
+    <ul><li>Имя и выбранное направление — только если вы сами заполнили форму записи. Номер телефона мы видим, когда вы пишете нам в WhatsApp.</li><li>Данные, которые вы пишете нам в WhatsApp или по телефону.</li></ul>
     <h3>Как это работает</h3>
     <p>Сайт не хранит данные формы. После нажатия «Отправить заявку» открывается WhatsApp с готовым текстом, и сообщение отправляете вы сами. Переписка в WhatsApp регулируется правилами WhatsApp (Meta).</p>
     <h3>Зачем мы используем данные</h3>
@@ -616,7 +615,7 @@ fin_h:"הצעד הראשון — <span class=\"g\">הכי חשוב</span>",fin_p
 ft1:"סטודיו כושר באשדוד: TRX, יוגה אווירית, אימונים פונקציונליים, ספינינג ושחייה.",ft2:"הסטודיו",ft3:"לבעלי מקצוע",ft4:"צור קשר",ft5:"אשדוד",demo:"גרסת הדגמה של האתר",n5:"סניפים",b_k:"סניפים",b_h:"שני סטודיו באשדוד",b_p:"בחרו את הקרוב אליכם. המחירים ומערכת השעות משתנים לפי סניף — בררו בוואטסאפ.",b1a:"הר נבו 9, אשדוד",b1t:"הסטודיו הראשי",b2a:"רחוב מפקורה 2, חוף הקשתות, אשדוד",b2t:"TRX לנשים",ft6:"הר נבו 9, אשדוד",ft7:"מפקורה 2, אשדוד",
 toast:"הפנייה מוכנה! שלחו את ההודעה בוואטסאפ שנפתח.",pb0:"אימוני כוח לנשים",pb1:"אימוני כוח לגברים",pb2:"אימוני כוח מעורבים",pb3:"אימוני כוח לילדים",pb4:"Strong Cycle",pb5:"בריכה",pb6:"שיעורי שחייה מגיל 4",pb7:"הידרותרפיה",pb8:"אקווה אירובי",pb9:"אקווה פילאטיס",pb10:"מתיחות",pb11:"פילאטיס",pb12:"אימון אישי",pb13:"השכרת חדר",fx0:"Yoga Fly",fx1:"יוגה וינייסה",fx2:"יוגה אשטנגה",fx3:"פילאטיס",fx4:"Trampo HIIT",fx5:"טבטה",fx6:"אימון פונקציונלי",fx7:"Sculpt",fx8:"אימוני כוח",fx9:"TRX",fx10:"מתיחות",b1b:"פתוח בשישי ובשבת",b2b:"לנשים בלבד",b1a:"הר נבו 9, רובע י״א, אשדוד",t1l:"Fit Lab · לנשים בלבד",t2l:"Fit Lab · מתאים גם למתחילות",t2p:"יוגה אווירית בערסלים. וגם וינייסה, אשטנגה, פילאטיס ומתיחות.",t3h:"אימוני כוח",t3p:"קבוצות נשים, גברים, מעורבות, פונקציונלי ואימונים אישיים",t4h:"Strong Cycle",t5h:"בריכה",t5p:"שחייה מגיל 4, אקווה אירובי, אקווה פילאטיס, הידרותרפיה",t6p:"אימוני כוח ושחייה מגיל 4",c1:"<bdi dir=\"ltr\">20+</bdi> מסלולים",s2:"מסלולים בשני סטודיו",s3:"סניפים באשדוד",lead:"אימוני כוח, TRX, יוגה אווירית, פילאטיס, Strong Cycle ובריכה עם אקווה אירובי. שני סטודיו באשדוד לנשים, לגברים ולילדים, בכל רמת כושר.",m1:"פילאטיס",m3:"בריכה",o3:"אימוני כוח",o9:"פילאטיס / מתיחות",o5:"בריכה ואקווה אירובי",o10:"אימון אישי",ft1:"שני סטודיו כושר באשדוד: כוח, TRX, יוגה, פילאטיס, Strong Cycle ובריכה.",b_p:"Premium Body — לכל המשפחה ועם בריכה. Fit Lab — סטודיו לנשים בלבד. מחירים ומערכת שעות בוואטסאפ.",q6:"אתם פתוחים בשישי ובשבת?",a6:"כן, סניף Premium Body ברובע י״א פתוח גם בשישי וגם בשבת.",q7:"יש אימונים לגברים?",a7:"כן, ב-Premium Body יש אימוני כוח לגברים וקבוצות מעורבות, בריכה ואימונים אישיים. Fit Lab הוא סטודיו לנשים בלבד.",skip:"דילוג לתוכן",cons:"שליחת הפנייה מהווה הסכמה ל",cons_l:"מדיניות הפרטיות",lg1:"מדיניות פרטיות",lg2:"הצהרת נגישות",pv_h:"מדיניות פרטיות",ac_h:"הצהרת נגישות",
 pv_b:`<p>האתר שייך לסטודיו הכושר Premium Body ו-Fit Lab (אלנה בוטובסקי, אשדוד). אנחנו שומרים על המידע שלכם ואוספים רק את מה שנדרש כדי לחזור אליכם.</p>
-<h3>איזה מידע אנחנו מקבלים</h3><ul><li>שם, טלפון והמסלול שבחרתם — רק אם מילאתם בעצמכם את טופס ההרשמה.</li><li>מידע שאתם כותבים לנו בוואטסאפ או בטלפון.</li></ul>
+<h3>איזה מידע אנחנו מקבלים</h3><ul><li>שם והמסלול שבחרתם — רק אם מילאתם בעצמכם את טופס ההרשמה. את מספר הטלפון אנחנו רואים כשאתם כותבים לנו בוואטסאפ.</li><li>מידע שאתם כותבים לנו בוואטסאפ או בטלפון.</li></ul>
 <h3>איך זה עובד</h3><p>האתר לא שומר את פרטי הטופס. אחרי לחיצה על "לשלוח" נפתח וואטסאפ עם הודעה מוכנה, ואתם שולחים אותה בעצמכם. ההתכתבות בוואטסאפ כפופה לתנאים של WhatsApp ‏(Meta).</p>
 <h3>למה אנחנו משתמשים במידע</h3><p>רק כדי לחזור אליכם, לרשום אתכם לאימון או להשכרת החדר ולשלוח מחירים ומערכת שעות. איננו מוכרים או מעבירים את המידע לצד שלישי ולא שולחים פרסומות בלי הסכמתכם.</p>
 <h3>עוגיות (Cookies)</h3><p>האתר אינו משתמש בעוגיות, במערכות אנליטיקה או במעקב פרסומי.</p>
@@ -645,17 +644,17 @@ document.querySelectorAll('.qa button').forEach(b=>b.onclick=()=>{const q=b.pare
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(e=>io.observe(e));
 document.getElementById('contact').onsubmit=e=>{e.preventDefault();
- const nm=document.getElementById('nm'),ph=document.getElementById('ph'),sv=document.getElementById('sv');
- const okN=nm.value.trim().length>1,okP=ph.value.replace(/\D/g,'').length>=9;
- document.getElementById('fn').classList.toggle('err',!okN);document.getElementById('fph').classList.toggle('err',!okP);
- if(!okN||!okP)return;
- const t=cur==='he'?`שלום! אני ${nm.value.trim()}. מתעניין/ת ב: ${sv.value}. טלפון: ${ph.value}`:`Здравствуйте! Меня зовут ${nm.value.trim()}. Интересует: ${sv.value}. Телефон: ${ph.value}`;
+ const nm=document.getElementById('nm'),sv=document.getElementById('sv');
+ const okN=nm.value.trim().length>1;
+ document.getElementById('fn').classList.toggle('err',!okN);
+ if(!okN)return;
+ const t=cur==='he'?`שלום! אני ${nm.value.trim()}. מתעניין/ת ב: ${sv.value}.`:`Здравствуйте! Меня зовут ${nm.value.trim()}. Интересует: ${sv.value}.`;
  const tt=document.getElementById('toast');tt.classList.add('show');setTimeout(()=>tt.classList.remove('show'),4500);
  window.open('https://wa.me/972544441278?text='+encodeURIComponent(t),'_blank');e.target.reset();};
 
 document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.open).showModal());
 document.querySelectorAll('dialog.lg').forEach(d=>{d.querySelector('[data-close]').onclick=()=>d.close();d.addEventListener('click',e=>{if(e.target===d)d.close()})});
-['nm','ph'].forEach(id=>document.getElementById(id).addEventListener('input',function(){this.parentElement.classList.remove('err')}));
+['nm'].forEach(id=>document.getElementById(id).addEventListener('input',function(){this.parentElement.classList.remove('err')}));
 </script>
 </body>
 </html>
