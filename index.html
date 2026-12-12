@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="ru" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Premium Body — фитнес-студия в Ашдоде</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Rubik:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07070b;--bg2:#0e0e15;--card:#13131c;--line:rgba(255,255,255,.08);--txt:#f2f2f7;--mut:#9a9aae;
+  --c1:#22d3ee;--c2:#7c3aed;--c3:#ec4899;--c4:#f97316;--c5:#facc15;
+  --grad:linear-gradient(90deg,var(--c1),var(--c2) 35%,var(--c3) 65%,var(--c4));
+  --head:'Unbounded',Arial,sans-serif;--sans:'Rubik',Arial,sans-serif;
+}
+html[lang=he]{--head:'Rubik',Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{background:var(--bg);color:var(--txt);font:300 16.5px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:50;transition:.3s}
+header.s{background:rgba(7,7,11,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:76px;gap:20px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:46px;height:46px;border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.12),0 6px 20px rgba(236,72,153,.35)}
+.logo{font-family:'Unbounded',sans-serif;font-weight:800;font-size:19px;line-height:1;letter-spacing:.02em}
+.logo small{display:block;font-family:var(--sans);font-weight:400;font-size:11px;letter-spacing:.12em;color:var(--mut);margin-top:5px}
+.logo i{display:block;height:2px;background:var(--grad);margin-top:6px;border-radius:2px}
+.links{display:flex;gap:26px;font-size:15px;color:#c9c9d6}
+.links a{position:relative}
+.links a:after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--grad);transform:scaleX(0);transition:.25s;border-radius:2px}
+.links a:hover{color:#fff}.links a:hover:after{transform:scaleX(1)}
+.r{display:flex;align-items:center;gap:12px}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;font-size:13px}
+.lang button{background:none;border:0;color:var(--mut);padding:5px 11px;border-radius:999px;cursor:pointer;font:inherit}
+.lang button.on{background:#fff;color:#000}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 28px;border-radius:16px;font:500 15.5px var(--sans);border:0;cursor:pointer;transition:.25s;position:relative;color:#fff;background:var(--grad);background-size:160% 100%;box-shadow:0 10px 30px -8px rgba(236,72,153,.55)}
+.btn:hover{background-position:100% 0;transform:translateY(-2px);box-shadow:0 16px 40px -8px rgba(124,58,237,.7)}
+.btn.o{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.16);box-shadow:none}
+.btn.o:hover{background:rgba(255,255,255,.1)}
+.btn.sm{padding:10px 18px;font-size:14px;border-radius:12px}
+.burger{display:none;background:none;border:1px solid var(--line);color:#fff;width:44px;height:44px;border-radius:12px;cursor:pointer;place-items:center}
+.mob{display:none}
+
+/* hero */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:120px 0 80px;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;pointer-events:none}
+.b1{width:520px;height:520px;background:var(--c2);top:-120px;inset-inline-end:-80px;animation:fl 14s ease-in-out infinite}
+.b2{width:420px;height:420px;background:var(--c3);bottom:-140px;inset-inline-start:10%;opacity:.35;animation:fl 18s ease-in-out infinite reverse}
+.b3{width:300px;height:300px;background:var(--c1);top:30%;inset-inline-start:-120px;opacity:.3;animation:fl 16s ease-in-out infinite}
+@keyframes fl{50%{transform:translate(40px,30px) scale(1.08)}}
+.grain{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px);background-size:3px 3px;mask-image:linear-gradient(#000,transparent 80%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center;width:100%}
+.pill{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:999px;padding:7px 16px 7px 8px;font-size:13.5px;color:#d4d4e0;margin-bottom:26px}
+html[dir=rtl] .pill{padding:7px 8px 7px 16px}
+.pill b{background:var(--grad);color:#fff;border-radius:999px;padding:3px 10px;font-weight:500;font-size:12px}
+h1{font-family:var(--head);font-weight:800;font-size:clamp(38px,5vw,64px);line-height:1.02;letter-spacing:-.02em}
+html[lang=he] h1{font-weight:600;letter-spacing:0;line-height:1.1}
+.lead{font-size:18.5px;color:#b9b9c9;max-width:540px;margin:26px 0 36px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.chips{display:flex;gap:26px;margin-top:44px;flex-wrap:wrap}
+.chips div{display:flex;align-items:center;gap:10px;font-size:14px;color:#c9c9d6}
+.chips svg{color:var(--c1)}
+.chips div:nth-child(2) svg{color:var(--c3)}.chips div:nth-child(3) svg{color:var(--c4)}
+.stack{position:relative;height:580px}
+.ph{position:absolute;border-radius:28px;overflow:hidden;box-shadow:0 30px 80px -20px rgba(0,0,0,.8);border:1px solid rgba(255,255,255,.1)}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph1{width:68%;height:82%;top:0;inset-inline-end:0;transform:rotate(3deg)}
+.ph2{width:52%;height:62%;bottom:0;inset-inline-start:0;transform:rotate(-5deg);border:3px solid var(--bg)}
+.ph:hover{transform:rotate(0) scale(1.02);transition:.5s}
+.ph1:before,.ph2:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(7,7,11,.7));z-index:1}
+.tag{position:absolute;z-index:2;bottom:16px;inset-inline-start:16px;background:rgba(7,7,11,.6);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.14);padding:7px 14px;border-radius:12px;font-size:13.5px;font-weight:500}
+.float{position:absolute;z-index:3;top:46%;inset-inline-start:30%;background:rgba(19,19,28,.85);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:18px;padding:14px 18px;display:flex;gap:12px;align-items:center;animation:bob 5s ease-in-out infinite;box-shadow:0 20px 50px -10px rgba(0,0,0,.6)}
+.float .ic{width:42px;height:42px;border-radius:12px;background:var(--grad);display:grid;place-items:center}
+.float b{display:block;font-size:15px;font-weight:500}.float small{color:var(--mut);font-size:12.5px}
+@keyframes bob{50%{transform:translateY(-10px)}}
+
+/* marquee */
+.mq{direction:ltr;border-block:1px solid var(--line);background:var(--bg2);overflow:hidden;padding:20px 0;white-space:nowrap}
+.mq div{display:inline-flex;animation:mq 34s linear infinite}
+
+.mq span{font-family:var(--head);font-weight:700;font-size:24px;margin:0 22px;color:#2a2a38;-webkit-text-stroke:1px rgba(255,255,255,.35)}
+.mq span.f{color:#fff;-webkit-text-stroke:0}
+.mq i{font-style:normal;margin:0 6px;color:var(--c3);font-size:20px;align-self:center}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+section{padding:110px 0;position:relative}
+.k{display:inline-flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin-bottom:16px}
+html[lang=he] .k{letter-spacing:.05em}
+.k:before{content:"";width:28px;height:2px;background:var(--grad);border-radius:2px}
+h2{font-family:var(--head);font-weight:700;font-size:clamp(28px,3.3vw,44px);line-height:1.08;letter-spacing:-.02em;max-width:760px}
+html[lang=he] h2{font-weight:600;letter-spacing:0}
+.sub{color:var(--mut);font-size:17.5px;max-width:560px;margin-top:16px}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:54px}
+
+/* directions bento */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:250px;gap:18px}
+.tile{position:relative;border-radius:26px;overflow:hidden;background:var(--card);border:1px solid var(--line);padding:26px;display:flex;flex-direction:column;justify-content:flex-end;transition:.35s}
+.tile:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.2)}
+.tile.big{grid-column:span 2;grid-row:span 2}
+.tile.wide{grid-column:span 2}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:.6s}
+.tile:hover img{transform:scale(1.06)}
+.tile.photo:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(7,7,11,.05) 30%,rgba(7,7,11,.92))}
+.tile>*:not(img){position:relative;z-index:2}
+.tile .ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;margin-bottom:auto;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.tile h3{font-family:var(--head);font-weight:700;font-size:22px;line-height:1.15;margin-bottom:8px}
+html[lang=he] .tile h3{font-weight:600}
+.tile.big h3{font-size:32px}
+.tile p{color:#b6b6c6;font-size:14.5px}
+.tile .lbl{position:absolute;top:22px;inset-inline-start:22px;z-index:2;background:rgba(7,7,11,.55);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.15);border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:500}
+.glow{position:absolute;width:200px;height:200px;border-radius:50%;filter:blur(60px);opacity:.35;top:-60px;inset-inline-end:-60px;z-index:0!important}
+.t-c1 .ico{color:var(--c1)}.t-c1 .glow{background:var(--c1)}
+.t-c2 .ico{color:#a78bfa}.t-c2 .glow{background:var(--c2)}
+.t-c3 .ico{color:var(--c3)}.t-c3 .glow{background:var(--c3)}
+.t-c4 .ico{color:var(--c4)}.t-c4 .glow{background:var(--c4)}
+.t-c5 .ico{color:var(--c5)}.t-c5 .glow{background:var(--c5)}
+.tile.mara{background:linear-gradient(135deg,#2a1036,#13131c 60%)}
+.tile.mara h3{font-size:26px}
+
+
+/* tile art */
+.art{position:absolute!important;inset:0;z-index:0!important;pointer-events:none;overflow:hidden}
+.art svg{position:absolute;top:-6%;inset-inline-end:-8%;width:78%;height:auto;opacity:.9}
+.art svg *{vector-effect:non-scaling-stroke}
+.tile:not(.photo):after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,transparent 30%,rgba(19,19,28,.95) 78%)}
+.tile.mara:after{background:linear-gradient(90deg,rgba(19,19,28,.95) 35%,transparent 80%)}
+html[dir=rtl] .tile.mara:after{background:linear-gradient(270deg,rgba(19,19,28,.95) 35%,transparent 80%)}
+.mara .art svg{width:46%;top:-10%}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes wave{to{transform:translateX(-50%)}}
+@keyframes pulse{50%{transform:scale(1.08);opacity:1}}
+@keyframes swing{50%{transform:rotate(-10deg)}}
+@keyframes bounce{50%{transform:translateY(-18px)}}
+.sp{transform-box:fill-box;transform-origin:center;animation:spin 6s linear infinite}
+.wv{animation:wave 6s linear infinite}
+.pl{transform-box:fill-box;transform-origin:center;animation:pulse 2.6s ease-in-out infinite}
+.sw{transform-box:fill-box;transform-origin:50% 0;animation:swing 3s ease-in-out infinite}
+.bn{animation:bounce 2.2s ease-in-out infinite}
+.tile h3{overflow-wrap:anywhere;hyphens:auto}
+.tile:not(.big):not(.mara) h3{font-size:clamp(17px,1.6vw,22px)}
+
+/* polish */
+.hd .sub{max-width:400px;margin-top:0;font-size:16.5px}
+.hd>div:first-child{flex:1 1 520px}
+.hd h2{max-width:none}
+.t-c2 .art svg{top:-28%}
+.t-c4 .art svg{top:-14%}
+.mara p{max-width:58%}
+.t-c1 .art svg{width:62%;top:-12%}
+.t-c3 .art svg{width:62%;top:-16%}
+.mara .art svg{width:38%!important;top:-6%!important}
+.rent h2{font-size:clamp(30px,3.6vw,46px)}
+.fq form{position:sticky;top:100px}
+@media (max-width:1024px){.fq form{position:relative;top:0}}
+@media (max-width:640px){.mara p{max-width:none}.mara .art svg{opacity:.35}}
+/* why */
+.why{background:var(--bg2);border-block:1px solid var(--line)}
+.wgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.w{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:30px 26px;transition:.3s;position:relative;overflow:hidden}
+.w:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.18)}
+.w .ic{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;margin-bottom:22px;position:relative}
+.w .ic:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:var(--grad);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.w b{display:block;font-size:19px;font-weight:500;margin-bottom:8px}
+.w p{color:var(--mut);font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+.st{min-height:110px;border:1px solid var(--line);border-radius:24px;padding:26px 30px;display:flex;align-items:center;gap:20px;background:linear-gradient(135deg,rgba(124,58,237,.12),rgba(236,72,153,.04))}
+.st b{font-family:'Unbounded',sans-serif;font-size:40px;font-weight:800;line-height:1}
+.st span{color:#c4c4d2;font-size:15px}
+
+
+/* branches */
+.br{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.bc{position:relative;border-radius:28px;padding:34px;display:flex;flex-direction:column;border:1px solid var(--line);background:var(--card);overflow:hidden;transition:.35s}
+.bc:hover{transform:translateY(-5px);border-color:rgba(255,255,255,.2)}
+.bc .bg{position:absolute;inset:0;opacity:.12;background-size:cover;background-position:center;filter:saturate(1.2)}
+.bc:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 100% 0,rgba(124,58,237,.35),transparent 55%)}
+.bc.fl:before{background:radial-gradient(circle at 100% 0,rgba(236,72,153,.35),transparent 55%)}
+.bc>*{position:relative}
+.bc .num{font-family:'Unbounded',sans-serif;font-weight:800;font-size:15px;color:var(--mut);letter-spacing:.1em}
+.bc h3{font-family:'Unbounded',sans-serif;font-weight:800;font-size:30px;margin:10px 0 16px;letter-spacing:-.01em}
+.bc .ad{min-height:28px;display:flex;gap:12px;align-items:flex-start;font-size:17px;margin-bottom:10px}
+.bc .ad svg{color:var(--c3);margin-top:2px}
+.bc .tags{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 26px;align-content:flex-start}
+.bc .badge{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;margin-top:6px;font-size:13.5px;font-weight:500;padding:6px 14px;border-radius:999px;background:rgba(34,211,238,.12);color:#67e8f9;border:1px solid rgba(34,211,238,.3)}
+.bc .badge.pink{background:rgba(236,72,153,.12);color:#f9a8d4;border-color:rgba(236,72,153,.35)}
+.bc .tags span{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);border-radius:999px;padding:6px 13px;font-size:13.5px}
+.bc .bt{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.bc .bt .btn{padding:12px 20px;font-size:14.5px;border-radius:14px}
+@media (max-width:860px){.br{grid-template-columns:1fr}.bc{padding:26px}.bc h3{font-size:25px}}
+.cbadge{position:absolute!important;top:26px;inset-inline-end:26px;width:104px;height:104px;border-radius:50%;box-shadow:0 0 0 3px rgba(255,255,255,.1),0 12px 40px rgba(236,72,153,.45)}
+@media (max-width:640px){.cbadge{width:72px;height:72px;top:20px}}
+.bc .bg.emb{opacity:.35;background-size:auto 120%;background-position:right 45%;background-repeat:no-repeat}
+html[dir=rtl] .bc .bg.emb{background-position:left 45%}
+.bc .bg.emb:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(19,19,28,.92) 30%,rgba(19,19,28,.55))}
+html[dir=rtl] .bc .bg.emb:after{background:linear-gradient(270deg,rgba(19,19,28,.92) 30%,rgba(19,19,28,.55))}
+.pool{position:absolute;inset:0;background:radial-gradient(ellipse at 85% 10%,rgba(34,211,238,.35),transparent 55%),radial-gradient(ellipse at 10% 100%,rgba(124,58,237,.35),transparent 60%),linear-gradient(160deg,#06283a,#0b1430 55%,#140b2a);overflow:hidden}
+.pool:after{content:"";position:absolute;inset:-20%;background:repeating-radial-gradient(circle at 30% 40%,rgba(103,232,249,.07) 0 2px,transparent 3px 26px);animation:caus 12s ease-in-out infinite alternate}
+@keyframes caus{to{transform:translate(4%,3%) scale(1.06)}}
+.pool svg{position:absolute;left:0;top:0;width:200%;height:100%}
+.wv2{animation:wave 9s linear infinite reverse}
+/* rental */
+.rent .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:50px;align-items:center}
+.gal{display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:300px 200px;gap:12px}
+.gal div{border-radius:20px;overflow:hidden;position:relative;border:1px solid var(--line)}
+.gal div:first-child{grid-column:span 3}
+.gal img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.gal div:hover img{transform:scale(1.05)}
+.gal .tag{bottom:12px;inset-inline-start:12px}
+.rlist{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:30px 0}
+.rlist div{min-height:56px;display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:15px}
+.rlist svg{color:var(--c3)}
+.feats{list-style:none;display:grid;gap:12px;margin-bottom:32px}
+.feats li{display:flex;gap:12px;align-items:flex-start;color:#c9c9d6}
+.feats li svg{color:var(--c1);width:22px;height:22px;margin-top:2px}
+
+/* faq + form */
+.fq{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start}
+.acc{margin-top:34px}
+.qa{border:1px solid var(--line);border-radius:18px;margin-bottom:12px;background:var(--card);overflow:hidden;transition:.3s}
+.qa.open{border-color:rgba(236,72,153,.4)}
+.qa button{width:100%;background:none;border:0;color:#fff;font:500 16.5px var(--sans);text-align:start;padding:20px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px;cursor:pointer}
+.qa button svg{transition:.3s;color:var(--mut)}
+.qa.open button svg{transform:rotate(45deg);color:var(--c3)}
+.qa .ans{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.qa .ans p{padding:0 22px 20px;color:var(--mut);font-size:15.5px}
+form{background:linear-gradient(180deg,#15151f,#101018);border:1px solid var(--line);border-radius:28px;padding:36px;position:relative;overflow:hidden}
+form:before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad)}
+form h3{font-family:var(--head);font-size:26px;font-weight:700;margin-bottom:6px}
+html[lang=he] form h3{font-weight:600}
+form>p{color:var(--mut);margin-bottom:26px;font-size:15px}
+.f{margin-bottom:16px}
+.f label{display:block;font-size:13.5px;color:#b4b4c4;margin-bottom:7px}
+.f input,.f select{width:100%;background:#0a0a10;border:1px solid #262634;border-radius:14px;padding:14px 16px;color:#fff;font:400 16px var(--sans);outline:none;transition:.2s}
+.f input:focus,.f select:focus{border-color:var(--c2);box-shadow:0 0 0 4px rgba(124,58,237,.18)}
+.f.err input{border-color:#f43f5e}
+.f .e{display:none;color:#fb7185;font-size:13px;margin-top:6px}
+.f.err .e{display:block}
+form .btn{width:100%;margin-top:6px}
+form small{display:block;text-align:center;color:var(--mut);font-size:12.5px;margin-top:12px}
+.toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,140%);background:#111118;border:1px solid rgba(34,211,238,.4);color:#fff;padding:14px 22px;border-radius:16px;display:flex;gap:12px;align-items:center;z-index:80;transition:.4s;opacity:0;visibility:hidden;box-shadow:0 20px 50px rgba(0,0,0,.6);font-size:15px}
+.toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
+.toast svg{color:#34d399}
+
+/* final cta + footer */
+.final{padding:0 0 110px}
+.fbox{position:relative;border-radius:32px;overflow:hidden;padding:70px 40px;text-align:center;background:linear-gradient(120deg,#1a0b2e,#2b0c2a 50%,#2d1407)}
+.fbox:before{content:"";position:absolute;inset:0;background:url(splash.jpg) left center/auto 140% no-repeat;opacity:.55;mix-blend-mode:screen;-webkit-mask-image:linear-gradient(90deg,#000 1%,transparent 13%);mask-image:linear-gradient(90deg,#000 1%,transparent 13%)}
+html[dir=rtl] .fbox:before{transform:scaleX(-1)}
+.fbox>*{position:relative}
+.fbox h2{margin:0 auto 16px}
+.fbox p{color:#d5c9e0;max-width:520px;margin:0 auto 32px;font-size:17.5px}
+.phone{font-family:'Unbounded',sans-serif;font-weight:800;font-size:clamp(30px,5vw,54px);display:block;margin-bottom:28px;letter-spacing:.02em}
+footer{border-top:1px solid var(--line);padding:56px 0 28px;color:var(--mut);font-size:14.5px}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px;padding-bottom:36px;border-bottom:1px solid var(--line)}
+footer h4{color:#fff;font-weight:500;font-size:15px;margin-bottom:14px}
+footer ul{list-style:none;display:grid;gap:9px}
+footer a:hover{color:#fff}
+.soc{display:flex;gap:10px;margin-top:18px}
+.soc a{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;transition:.2s}
+.soc a:hover{background:var(--grad);border-color:transparent;color:#fff}
+.copy{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:22px;font-size:13px;color:#6f6f82}
+
+.wa{position:fixed;bottom:22px;inset-inline-end:22px;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(37,211,102,.4);z-index:40;transition:.2s}
+.wa:hover{transform:scale(1.08)}
+.wa svg{width:30px;height:30px;fill:#fff}
+
+.rv{opacity:0;transform:translateY(30px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+
+@media (max-width:1024px){
+  .links,.r .btn{display:none}
+  .burger{display:grid}
+  .mob{position:fixed;inset:76px 0 auto;background:rgba(7,7,11,.97);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:16px 24px 26px;flex-direction:column;gap:4px;z-index:49}
+  .mob.open{display:flex}
+  .mob a{padding:14px 4px;border-bottom:1px solid var(--line);font-size:17px}
+  .mob .btn{margin-top:14px}
+  .hero .wrap{grid-template-columns:1fr}
+  .stack{height:440px;max-width:520px}
+  .bento{grid-template-columns:1fr 1fr}
+  .wgrid{grid-template-columns:1fr 1fr}
+  .rent .grid,.fq{grid-template-columns:1fr}
+  .fg{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  section{padding:80px 0}
+  .hero{padding-top:110px}
+  .stack{height:380px}
+  .float{inset-inline-start:auto;inset-inline-end:8px;top:auto;bottom:40%}
+  .bento{grid-template-columns:1fr;grid-auto-rows:220px}
+  .tile.big,.tile.wide{grid-column:auto}
+  .tile.big{grid-row:span 2}
+  .wgrid,.stats,.rlist{grid-template-columns:1fr}
+  .gal{grid-template-rows:220px 140px;gap:8px}
+  form{padding:26px 20px}
+  .fbox{padding:54px 22px}
+  .fg{grid-template-columns:1fr}
+  .mq span{font-size:19px}
+}
+
+/* legal + accessibility */
+.skip{position:absolute;inset-inline-start:12px;top:-80px;z-index:300;background:#fff;color:#000;padding:10px 18px;border-radius:12px;font-weight:600;transition:top .2s}
+.skip:focus{top:12px}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--c1);outline-offset:3px}
+.legal{display:flex;gap:18px;flex-wrap:wrap}
+.lnk{background:none;border:0;color:inherit;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:0}
+.lnk:hover{color:#fff}
+form small .lnk{color:#b4b4c4}
+dialog.lg{margin:auto;width:min(720px,calc(100% - 28px));max-height:min(86vh,900px);background:#111118;color:var(--txt);border:1px solid var(--line);border-radius:24px;padding:0;box-shadow:0 30px 80px rgba(0,0,0,.7)}
+dialog.lg::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(4px)}
+.lg .lh{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 26px;background:#111118;border-bottom:1px solid var(--line)}
+.lg .lh h2{font:600 20px var(--head);line-height:1.3}
+.lg .x{flex:none;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:none;color:#fff;font-size:22px;cursor:pointer}
+.lg .lb{padding:22px 26px 28px;font-size:15px;line-height:1.65;color:#d4d4e0}
+.lg .lb h3{color:#fff;font-size:16px;font-weight:600;margin:20px 0 6px}
+.lg .lb ul{padding-inline-start:20px;margin:6px 0}
+.lg .lb a{color:var(--c1)}
+.lg .lb .upd{margin-top:22px;color:var(--mut);font-size:13px}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#top" data-t="skip">Перейти к содержимому</a>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs><linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset=".5" stop-color="#7c3aed"/><stop offset="1" stop-color="#ec4899"/></linearGradient><linearGradient id="gB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ec4899"/><stop offset="1" stop-color="#f97316"/></linearGradient><linearGradient id="gC" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f97316"/><stop offset=".6" stop-color="#facc15"/><stop offset="1" stop-color="#fde68a"/></linearGradient></defs><symbol id="i-dumbbell" viewBox="0 0 24 24"><path d="M14.4 14.4 9.6 9.6M18.66 21.51a2 2 0 1 1-2.83-2.83l-1.77 1.77a2 2 0 1 1-2.83-2.83l6.37-6.36a2 2 0 1 1 2.83 2.83l-1.77 1.77a2 2 0 1 1 2.83 2.83ZM21.5 21.5l-1.4-1.4M3.9 3.9 2.5 2.5M6.4 12.77a2 2 0 1 1-2.83-2.83l1.76-1.77a2 2 0 1 1-2.83-2.83l2.83-2.83a2 2 0 1 1 2.83 2.83l1.77-1.77a2 2 0 1 1 2.83 2.83Z"/></symbol>
+  <symbol id="i-waves" viewBox="0 0 24 24"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></symbol>
+  <symbol id="i-bike" viewBox="0 0 24 24"><circle cx="18.5" cy="17.5" r="3.5"/><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="15" cy="5" r="1"/><path d="M12 17.5V14l-3-3 4-3 2 3h2"/></symbol>
+  <symbol id="i-baby" viewBox="0 0 24 24"><path d="M9 12h.01M15 12h.01M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"/><path d="M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0L14.06 8.5A2 2 0 0 0 15.5 9.94l6.14 1.58a.5.5 0 0 1 0 .96L15.5 14.06a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z"/><path d="M20 3v4M22 5h-4"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65M22 12.65l-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-4 0M14 10V4a2 2 0 0 0-4 0v2M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></symbol>
+  <symbol id="i-brush" viewBox="0 0 24 24"><path d="m14.6 2.6-9.2 9.2a3 3 0 0 0 0 4.2l2.6 2.6a3 3 0 0 0 4.2 0l9.2-9.2"/><path d="M15 7l2 2"/><path d="M7 21c-1.66 0-3-1.34-3-3"/></symbol>
+  <symbol id="i-foot" viewBox="0 0 24 24"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0ZM20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z"/></symbol>
+  <symbol id="i-face" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></symbol>
+  <symbol id="i-shower" viewBox="0 0 24 24"><path d="m4 4 2.5 2.5M13.5 6.5a4.95 4.95 0 0 0-7 7M15 5 5 15M14 17v.01M10 16v.01M13 13v.01M16 10v.01M11 20v.01M17 14v.01M20 11v.01"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
+</svg>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#top" class="brand"><img src="badge.png" alt="" width="46" height="46"><span class="logo">PREMIUM BODY<small>by Butovsky Alena</small><i></i></span></a>
+    <nav class="links">
+      <a href="#dir" data-t="n1">Направления</a>
+      <a href="#why" data-t="n2">Почему мы</a>
+      <a href="#branches" data-t="n5">Филиалы</a>
+      <a href="#rent" data-t="n3">Аренда кабинета</a>
+      <a href="#faq" data-t="n4">Вопросы</a>
+    </nav>
+    <div class="r">
+      <div class="lang"><button class="on" data-l="ru">RU</button><button data-l="he">עב</button></div>
+      <a class="btn sm" href="#contact" data-t="cta0">Записаться</a>
+      <button class="burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="mob"><svg class="i"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="mob" id="mob">
+  <a href="#dir" data-t="n1">Направления</a>
+  <a href="#why" data-t="n2">Почему мы</a>
+  <a href="#branches" data-t="n5">Филиалы</a>
+  <a href="#rent" data-t="n3">Аренда кабинета</a>
+  <a href="#faq" data-t="n4">Вопросы</a>
+  <a class="btn" href="#contact" data-t="cta0">Записаться</a>
+</div>
+
+<main id="top">
+<section class="hero">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="grain"></div>
+  <div class="wrap">
+    <div>
+      <div class="pill rv"><b data-t="pillb">Ашдод</b><span data-t="pill">Фитнес-студии Алёны Бутовски</span></div>
+      <h1 class="rv d1" data-t="h1">Начни <span class="g">свои перемены</span> уже сегодня</h1>
+      <p class="lead rv d2" data-t="lead">Силовые, TRX, аэройога, пилатес, Strong Cycle и бассейн с аквааэробикой. Две студии в Ашдоде для женщин, мужчин и детей, с любым уровнем подготовки.</p>
+      <div class="cta rv d3">
+        <a class="btn" href="#contact"><span data-t="cta1">Записаться на тренировку</span><svg class="i" style="width:20px;height:20px"><use href="#i-arrow"/></svg></a>
+        <a class="btn o" href="#dir" data-t="cta2">Все направления</a>
+      </div>
+      <div class="chips rv d3">
+        <div><svg class="i"><use href="#i-layers"/></svg><span data-t="c1">20+ направлений</span></div>
+        <div><svg class="i"><use href="#i-users"/></svg><span data-t="c2">Для всей семьи</span></div>
+        <div><svg class="i"><use href="#i-sparkles"/></svg><span data-t="c3">Подходит новичкам</span></div>
+      </div>
+    </div>
+    <div class="stack rv d2">
+      <div class="ph ph1"><img src="trx.jpg" alt="TRX тренировка"><span class="tag">TRX</span></div>
+      <div class="ph ph2"><img src="yoga.jpg" alt="Аэройога"><span class="tag">Yoga Fly</span></div>
+      <div class="float"><div class="ic"><svg class="i" style="color:#fff"><use href="#i-flame"/></svg></div><div><b data-t="fl1">Марафон «Похудин»</b><small data-t="fl2">Запись открыта</small></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="mq" aria-hidden="true"><div>
+  <span class="f">TRX</span><i>✦</i><span>YOGA FLY</span><i>✦</i><span class="f" data-t="m1">ПИЛАТЕС</span><i>✦</i><span>STRONG CYCLE</span><i>✦</i><span class="f" data-t="m3">БАССЕЙН</span><i>✦</i><span>TRAMPO HIIT</span><i>✦</i>
+  <span class="f">TRX</span><i>✦</i><span>YOGA FLY</span><i>✦</i><span class="f" data-t="m1">ПИЛАТЕС</span><i>✦</i><span>STRONG CYCLE</span><i>✦</i><span class="f" data-t="m3">БАССЕЙН</span><i>✦</i><span>TRAMPO HIIT</span><i>✦</i>
+</div></div>
+
+<section id="dir">
+  <div class="wrap">
+    <div class="hd">
+      <div><div class="k rv" data-t="d_k">Направления</div><h2 class="rv" data-t="d_h">Найди свой формат тренировок</h2></div>
+      <p class="sub rv" data-t="d_p">Сила, гибкость, выносливость или просто удовольствие от движения: в наших студиях есть занятие под любую цель.</p>
+    </div>
+    <div class="bento">
+      <div class="tile big photo rv"><img src="trx.jpg" alt=""><span class="lbl" data-t="t1l">Fit Lab · только для женщин</span><h3>TRX</h3><p data-t="t1p">Тренировки с петлями: укрепляют всё тело, сжигают калории и улучшают осанку.</p></div>
+      <div class="tile photo wide rv d1"><img src="yoga.jpg" alt="" style="object-position:50% 12%"><span class="lbl" data-t="t2l">Fit Lab · даже для новичков</span><h3>Yoga Fly</h3><p data-t="t2p">Аэройога в гамаках. А ещё виньяса, аштанга, пилатес и стретчинг.</p></div>
+      <div class="tile t-c1 rv d2"><div class="art"><svg viewBox="0 0 200 200" fill="none" stroke="url(#gA)" stroke-width="3" stroke-linecap="round"><g class="sw"><path d="M100 10v40"/><path d="M76 62a24 18 0 0 1 48 0"/><circle cx="100" cy="108" r="46"/><circle cx="100" cy="108" r="30" opacity=".4"/><path d="M84 100h32" opacity=".6"/></g><circle cx="100" cy="108" r="70" opacity=".15" stroke-dasharray="4 8" class="sp"/></svg></div><div class="ico"><svg class="i"><use href="#i-dumbbell"/></svg></div><h3 data-t="t3h">Силовые</h3><p data-t="t3p">Женские, мужские, смешанные группы, функциональные и персональные тренировки</p></div>
+      <div class="tile t-c3 rv d3"><div class="art"><svg viewBox="0 0 200 200" fill="none" stroke="url(#gB)" stroke-width="3" stroke-linecap="round"><g class="sp"><circle cx="100" cy="100" r="70"/><circle cx="100" cy="100" r="8"/><path d="M100 30v140M30 100h140M50.5 50.5l99 99M149.5 50.5l-99 99" opacity=".5"/></g><circle cx="100" cy="100" r="86" opacity=".25" stroke-dasharray="2 10"/></svg></div><div class="ico"><svg class="i"><use href="#i-bike"/></svg></div><h3 data-t="t4h">Strong Cycle</h3><p data-t="t4p">Кардио на велотренажёрах под музыку</p></div>
+      <div class="tile t-c2 rv"><div class="art"><svg viewBox="0 0 200 200" fill="none" stroke="url(#gA)" stroke-width="3" stroke-linecap="round"><circle cx="128" cy="54" r="12"/><path d="M60 92l40-18 26 22 30-10" /><g class="wv"><path d="M0 120q25-18 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0"/><path d="M0 148q25-18 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0" opacity=".55"/><path d="M0 176q25-18 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0" opacity=".3"/></g></svg></div><div class="ico"><svg class="i"><use href="#i-waves"/></svg></div><h3 data-t="t5h">Бассейн</h3><p data-t="t5p">Плавание с 4 лет, аквааэробика, аквапилатес, гидротерапия</p></div>
+      <div class="tile t-c4 rv d1"><div class="art"><svg viewBox="0 0 200 200" fill="none" stroke="url(#gB)" stroke-width="3" stroke-linecap="round"><g class="bn"><circle cx="110" cy="70" r="34"/><path d="M80 58q30 14 60 0M80 82q30-14 60 0M110 36v68" opacity=".55"/></g><path d="M60 170h100" opacity=".3"/><path d="M40 40l6 12 12 2-9 9 2 13-11-6-11 6 2-13-9-9 12-2z" class="pl" opacity=".8"/><path d="M160 130l4 8 8 1-6 6 1 8-7-4-7 4 1-8-6-6 8-1z" class="pl" opacity=".6"/></svg></div><div class="ico"><svg class="i"><use href="#i-baby"/></svg></div><h3 data-t="t6h">Детям</h3><p data-t="t6p">Силовые тренировки и плавание с 4 лет</p></div>
+      <div class="tile mara t-c5 wide rv d2"><div class="art"><svg viewBox="0 0 200 200" fill="none" stroke-linecap="round"><circle cx="100" cy="100" r="78" stroke="rgba(255,255,255,.08)" stroke-width="10"/><circle cx="100" cy="100" r="78" stroke="url(#gC)" stroke-width="10" stroke-dasharray="360 490" transform="rotate(-90 100 100)"/><path class="pl" d="M100 52c14 18 30 30 30 54a30 30 0 0 1-60 0c0-12 6-20 12-26 2 10 8 14 12 14-6-16 0-30 6-42z" stroke="url(#gC)" stroke-width="3"/></svg></div><div class="ico"><svg class="i"><use href="#i-flame"/></svg></div><h3 data-t="t7h">Марафон «Похудин»</h3><p data-t="t7p">Программа с поддержкой и мотивацией для тех, кто хочет похудеть. Узнайте даты ближайшего потока в WhatsApp.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="why" class="why">
+  <div class="wrap">
+    <div class="hd"><div><div class="k rv" data-t="w_k">Почему мы</div><h2 class="rv" data-t="w_h">Студия, в которую хочется возвращаться</h2></div></div>
+    <div class="wgrid">
+      <div class="w rv"><div class="ic"><svg class="i" style="color:var(--c1)"><use href="#i-layers"/></svg></div><b data-t="w1h">Всё в одном месте</b><p data-t="w1p">Силовые, кардио, йога и плавание без поиска разных залов.</p></div>
+      <div class="w rv d1"><div class="ic"><svg class="i" style="color:#a78bfa"><use href="#i-users"/></svg></div><b data-t="w2h">Для всей семьи</b><p data-t="w2p">Занятия для женщин, мужчин и детей.</p></div>
+      <div class="w rv d2"><div class="ic"><svg class="i" style="color:var(--c3)"><use href="#i-heart"/></svg></div><b data-t="w3h">Можно с нуля</b><p data-t="w3p">Не нужно быть спортсменом, чтобы начать.</p></div>
+      <div class="w rv d3"><div class="ic"><svg class="i" style="color:var(--c4)"><use href="#i-target"/></svg></div><b data-t="w4h">Реальный результат</b><p data-t="w4p">Сила, гибкость, осанка и хорошее самочувствие.</p></div>
+    </div>
+    <div class="stats">
+      <div class="st rv"><b class="g" dir="ltr">1,5K</b><span data-t="s1">подписчиков следят за студией в Facebook</span></div>
+      <div class="st rv d1"><b class="g" dir="ltr">20+</b><span data-t="s2">направлений в двух студиях</span></div>
+      <div class="st rv d2"><b class="g">2</b><span data-t="s3">филиала в Ашдоде</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="branches" style="padding-bottom:40px">
+  <div class="wrap">
+    <div class="hd"><div><div class="k rv" data-t="b_k">Филиалы</div><h2 class="rv" data-t="b_h">Две студии в Ашдоде</h2></div><p class="sub rv" data-t="b_p">Premium Body — для всей семьи и с бассейном. Fit Lab — студия только для женщин. Цены и расписание уточняйте в WhatsApp.</p></div>
+    <div class="br">
+      <div class="bc rv"><div class="bg emb" style="background-image:url(emblem.jpg)"></div><img class="cbadge" src="badge.png" alt="Premium Body">
+        <div class="num">01</div><h3>PREMIUM BODY</h3>
+        <div class="ad"><svg class="i"><use href="#i-pin"/></svg><span data-t="b1a">ул. Ар-Нево 9, район Юд-Алеф, Ашдод</span></div>
+        <div class="badge" data-t="b1b">Открыто в пятницу и субботу</div><div class="tags"><span data-t="pb0">Силовые для женщин</span><span data-t="pb1">Силовые для мужчин</span><span data-t="pb2">Смешанные силовые</span><span data-t="pb3">Силовые для детей</span><span data-t="pb4">Strong Cycle</span><span data-t="pb5">Бассейн</span><span data-t="pb6">Плавание с 4 лет</span><span data-t="pb7">Гидротерапия</span><span data-t="pb8">Аквааэробика</span><span data-t="pb9">Аквапилатес</span><span data-t="pb10">Стретчинг</span><span data-t="pb11">Пилатес</span><span data-t="pb12">Персональные тренировки</span><span data-t="pb13" style="border-color:rgba(236,72,153,.45);color:#f9a8d4">Аренда кабинета</span></div>
+        <div class="bt"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=%D7%94%D7%A8%20%D7%A0%D7%91%D7%95%209%2C%20%D7%90%D7%A9%D7%93%D7%95%D7%93" target="_blank" rel="noopener">Google Maps</a><a class="btn o" href="https://waze.com/ul?q=%D7%94%D7%A8%20%D7%A0%D7%91%D7%95%209%2C%20%D7%90%D7%A9%D7%93%D7%95%D7%93&navigate=yes" target="_blank" rel="noopener">Waze</a></div>
+      </div>
+      <div class="bc fl rv d1"><div class="bg" style="background-image:url(yoga.jpg)"></div>
+        <div class="num">02</div><h3>FIT LAB</h3>
+        <div class="ad"><svg class="i"><use href="#i-pin"/></svg><span data-t="b2a">ул. Мафкора 2, Хоф-ха-Кшатот, Ашдод</span></div>
+        <div class="badge pink" data-t="b2b">Только для женщин</div><div class="tags"><span data-t="fx0">Yoga Fly</span><span data-t="fx1">Виньяса-йога</span><span data-t="fx2">Аштанга-йога</span><span data-t="fx3">Пилатес</span><span data-t="fx4">Trampo HIIT</span><span data-t="fx5">Табата</span><span data-t="fx6">Функциональные</span><span data-t="fx7">Sculpt</span><span data-t="fx8">Силовые</span><span data-t="fx9">TRX</span><span data-t="fx10">Стретчинг</span></div>
+        <div class="bt"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=%D7%9E%D7%A4%D7%A7%D7%95%D7%A8%D7%94%202%2C%20%D7%90%D7%A9%D7%93%D7%95%D7%93" target="_blank" rel="noopener">Google Maps</a><a class="btn o" href="https://waze.com/ul?q=%D7%9E%D7%A4%D7%A7%D7%95%D7%A8%D7%94%202%2C%20%D7%90%D7%A9%D7%93%D7%95%D7%93&navigate=yes" target="_blank" rel="noopener">Waze</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="rent" class="rent">
+  <div class="wrap grid">
+    <div class="gal rv">
+      <div><img src="cab1.jpg" alt="Кабинет"><span class="tag" data-t="g1">Уютный кабинет</span></div>
+      <div><img src="cab4.jpg" alt="Рабочая зона"></div>
+      <div><img src="cab3.jpg" alt="Душ"><span class="tag" data-t="g2">Свой душ</span></div>
+      <div><img src="cab2.jpg" alt="Туалет"></div>
+    </div>
+    <div>
+      <div class="k rv" data-t="r_k">Для мастеров</div>
+      <h2 class="rv" data-t="r_h">Кабинет в аренду <span class="g">почасово</span></h2>
+      <p class="sub rv" data-t="r_p">Уютный и полностью оборудованный кабинет в филиале Premium Body: ул. Ар-Нево 9, район Юд-Алеф, Ашдод. Платите только за часы, которые работаете.</p>
+      <div class="rlist rv">
+        <div><svg class="i"><use href="#i-hand"/></svg><span data-t="rl1">Массаж</span></div>
+        <div><svg class="i"><use href="#i-brush"/></svg><span data-t="rl2">Маникюр</span></div>
+        <div><svg class="i"><use href="#i-foot"/></svg><span data-t="rl3">Педикюр</span></div>
+        <div><svg class="i"><use href="#i-face"/></svg><span data-t="rl4">Косметология</span></div>
+      </div>
+      <ul class="feats rv">
+        <li><svg class="i"><use href="#i-check"/></svg><span data-t="f1">Отдельный туалет и душ прямо в кабинете</span></li>
+        <li><svg class="i"><use href="#i-check"/></svg><span data-t="f2">Массажный стол, тележка, полки и всё для работы</span></li>
+        <li><svg class="i"><use href="#i-check"/></svg><span data-t="f3">Почасовая оплата, без долгих договоров</span></li>
+      </ul>
+      <a class="btn rv" href="https://wa.me/972544441278?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%B0%D1%80%D0%B5%D0%BD%D0%B4%D0%B0%20%D0%BA%D0%B0%D0%B1%D0%B8%D0%BD%D0%B5%D1%82%D0%B0" target="_blank" rel="noopener" data-t="r_b">Узнать свободные часы</a>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap fq">
+    <div>
+      <div class="k rv" data-t="q_k">Вопросы</div>
+      <h2 class="rv" data-t="q_h">Часто спрашивают</h2>
+      <div class="acc">
+        <div class="qa rv"><button><span data-t="q1">Я новичок в спорте. Мне подойдёт?</span><svg class="i"><use href="#i-plus"/></svg></button><div class="ans"><p data-t="a1">Да. Многие начинают с нуля, а нагрузку подбирают под ваш уровень. Аэройога, например, подходит даже новичкам.</p></div></div>
+        <div class="qa rv"><button><span data-t="q2">Есть ли занятия для детей?</span><svg class="i"><use href="#i-plus"/></svg></button><div class="ans"><p data-t="a2">Да, в студии есть тренировки для детей и уроки плавания. Напишите возраст ребёнка, и мы подскажем подходящую группу.</p></div></div>
+        <div class="qa rv"><button><span data-t="q3">Сколько стоят тренировки?</span><svg class="i"><use href="#i-plus"/></svg></button><div class="ans"><p data-t="a3">Цена зависит от направления, филиала и количества занятий. Напишите в WhatsApp, и мы пришлём актуальные цены и расписание.</p></div></div>
+        <div class="qa rv"><button><span data-t="q4">Как арендовать кабинет?</span><svg class="i"><use href="#i-plus"/></svg></button><div class="ans"><p data-t="a4">Напишите, какие дни и часы вам удобны и какую процедуру будете делать. Мы ответим, свободно ли время, и назовём цену.</p></div></div>
+        <div class="qa rv"><button><span data-t="q6">Вы работаете в пятницу и субботу?</span><svg class="i"><use href="#i-plus"/></svg></button><div class="ans"><p data-t="a6">Да, филиал Premium Body в Юд-Алеф открыт и в пятницу, и в субботу.</p></div></div>
+        <div class="qa rv"><button><span data-t="q7">Есть ли занятия для мужчин?</span><svg class="i"><use href="#i-plus"/></svg></button><div class="ans"><p data-t="a7">Да, в Premium Body есть мужские и смешанные силовые тренировки, бассейн и персональные тренировки. Fit Lab — студия только для женщин.</p></div></div>
+        <div class="qa rv"><button><span data-t="q5">Что взять с собой на тренировку?</span><svg class="i"><use href="#i-plus"/></svg></button><div class="ans"><p data-t="a5">Удобную спортивную одежду, воду и хорошее настроение. Для плавания — купальник, шапочку и полотенце.</p></div></div>
+      </div>
+    </div>
+    <form id="contact" class="rv" novalidate>
+      <h3 data-t="fh">Записаться</h3>
+      <p data-t="fp">Оставьте заявку, и вам ответят в WhatsApp.</p>
+      <div class="f" id="fn"><label for="nm" data-t="l1">Ваше имя</label><input id="nm" autocomplete="name" aria-describedby="e1"><div class="e" id="e1" data-t="e1">Пожалуйста, введите имя</div></div>
+      <div class="f" id="fph"><label for="ph" data-t="l2">Телефон</label><input id="ph" type="tel" inputmode="tel" data-tp="pph" placeholder="05X-XXX-XXXX" autocomplete="tel" dir="ltr" aria-describedby="e2"><div class="e" id="e2" data-t="e2">Введите корректный номер</div></div>
+      <div class="f"><label for="sv" data-t="l3">Что вас интересует</label>
+        <select id="sv"><option>TRX</option><option>Yoga Fly</option><option data-t="o3">Силовые тренировки</option><option data-t="o9">Пилатес / Стретчинг</option><option>Strong Cycle</option><option data-t="o5">Бассейн и аквааэробика</option><option data-t="o10">Персональная тренировка</option><option data-t="o6">Тренировки для детей</option><option data-t="o7">Марафон «Похудин»</option><option data-t="o8">Аренда кабинета</option></select></div>
+      <button class="btn" type="submit"><span data-t="send">Отправить заявку</span><svg class="i" style="width:20px;height:20px"><use href="#i-arrow"/></svg></button>
+      <small data-t="fs">Откроется WhatsApp с готовым сообщением</small>
+      <small><span data-t="cons">Отправляя заявку, вы соглашаетесь с</span> <button type="button" class="lnk" data-open="dPriv" data-t="cons_l">политикой конфиденциальности</button></small>
+    </form>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <div class="fbox rv">
+      <h2 data-t="fin_h">Первый шаг — <span class="g">самый важный</span></h2>
+      <p data-t="fin_p">Позвоните или напишите, и мы подберём направление под вашу цель.</p>
+      <a class="phone" href="tel:+972544441278" dir="ltr">054-444-1278</a>
+      <div class="cta" style="justify-content:center">
+        <a class="btn" href="https://wa.me/972544441278" target="_blank" rel="noopener" data-t="fin_b1">Написать в WhatsApp</a>
+        <a class="btn o" href="tel:+972544441278" data-t="fin_b2">Позвонить</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div><div class="brand"><img src="badge.png" alt="" width="46" height="46"><div class="logo">PREMIUM BODY<small>by Butovsky Alena</small><i style="width:160px"></i></div></div><p style="margin-top:18px;max-width:300px" data-t="ft1">Две фитнес-студии в Ашдоде: силовые, TRX, йога, пилатес, Strong Cycle и бассейн.</p>
+        <div class="soc"><a href="https://www.facebook.com/profile.php?id=100028550336690" target="_blank" rel="noopener" aria-label="Facebook"><svg class="i" style="width:20px;height:20px"><use href="#i-fb"/></svg></a><a href="https://wa.me/972544441278" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="i" style="width:20px;height:20px"><use href="#i-phone"/></svg></a></div></div>
+      <div><h4 data-t="ft2">Студия</h4><ul><li><a href="#dir" data-t="n1">Направления</a></li><li><a href="#why" data-t="n2">Почему мы</a></li><li><a href="#faq" data-t="n4">Вопросы</a></li></ul></div>
+      <div><h4 data-t="ft3">Для мастеров</h4><ul><li><a href="#rent" data-t="n3">Аренда кабинета</a></li></ul></div>
+      <div><h4 data-t="ft4">Контакты</h4><ul><li><a href="tel:+972544441278" dir="ltr">054-444-1278</a></li><li><a href="https://wa.me/972544441278" target="_blank" rel="noopener">WhatsApp</a></li><li data-t="ft6">Ар-Нево 9, Ашдод</li><li data-t="ft7">Мафкора 2, Ашдод</li></ul></div>
+    </div>
+    <div class="copy"><span>© 2026 Premium Body</span><span class="legal"><button type="button" class="lnk" data-open="dPriv" data-t="lg1">Политика конфиденциальности</button><button type="button" class="lnk" data-open="dAcc" data-t="lg2">Заявление о доступности</button></span><span data-t="demo">Демо-версия сайта</span></div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/972544441278" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.3.5-.4.5c-.2.2-.3.4-.1.7.2.3.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.8 1.7.3.2.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg></a>
+
+<dialog class="lg" id="dPriv" aria-labelledby="dPrivH">
+  <div class="lh"><h2 id="dPrivH" data-t="pv_h">Политика конфиденциальности</h2><button class="x" type="button" data-close aria-label="Закрыть">×</button></div>
+  <div class="lb" data-t="pv_b">
+    <p>Сайт принадлежит фитнес-студиям Premium Body и Fit Lab (Алёна Бутовски, Ашдод). Мы бережно относимся к вашим данным и собираем только то, что нужно, чтобы ответить на вашу заявку.</p>
+    <h3>Какие данные мы получаем</h3>
+    <ul><li>Имя, телефон и выбранное направление — только если вы сами заполнили форму записи.</li><li>Данные, которые вы пишете нам в WhatsApp или по телефону.</li></ul>
+    <h3>Как это работает</h3>
+    <p>Сайт не хранит данные формы. После нажатия «Отправить заявку» открывается WhatsApp с готовым текстом, и сообщение отправляете вы сами. Переписка в WhatsApp регулируется правилами WhatsApp (Meta).</p>
+    <h3>Зачем мы используем данные</h3>
+    <p>Только чтобы ответить вам, записать на тренировку или аренду кабинета и сообщить цены и расписание. Мы не продаём и не передаём ваши данные третьим лицам и не отправляем рекламу без вашего согласия.</p>
+    <h3>Файлы cookie</h3>
+    <p>Сайт не использует cookie и системы аналитики или рекламного отслеживания.</p>
+    <h3>Ваши права</h3>
+    <p>Вы можете попросить показать, исправить или удалить ваши данные. Напишите или позвоните: <a href="tel:+972544441278" dir="ltr">054-444-1278</a>.</p>
+    <p class="upd">Обновлено: декабрь 2026</p>
+  </div>
+</dialog>
+<dialog class="lg" id="dAcc" aria-labelledby="dAccH">
+  <div class="lh"><h2 id="dAccH" data-t="ac_h">Заявление о доступности</h2><button class="x" type="button" data-close aria-label="Закрыть">×</button></div>
+  <div class="lb" data-t="ac_b">
+    <p>Нам важно, чтобы сайтом могли пользоваться все, включая людей с ограниченными возможностями. Сайт сделан с учётом израильского стандарта ת״י 5568 (на основе WCAG 2.0, уровень AA).</p>
+    <h3>Что сделано на сайте</h3>
+    <ul><li>Две версии языка — русский и иврит (с направлением текста справа налево).</li><li>Навигация с клавиатуры (Tab) и заметная подсветка выбранного элемента, ссылка «Перейти к содержимому».</li><li>Подписи к полям формы и сообщения об ошибках.</li><li>Текстовые описания изображений.</li><li>Контрастные цвета и адаптация под телефоны и увеличение масштаба.</li><li>Если в настройках устройства включено «уменьшение движения», анимации на сайте отключаются.</li></ul>
+    <h3>Ограничения</h3>
+    <p>Несмотря на наши усилия, отдельные элементы могут быть доступны не полностью. Если вы столкнулись с проблемой, сообщите нам — мы постараемся исправить её как можно быстрее.</p>
+    <h3>Доступность студий</h3>
+    <p>По вопросам физической доступности филиалов и особых потребностей на тренировке позвоните нам заранее.</p>
+    <h3>Контакт по вопросам доступности</h3>
+    <p>Алёна Бутовски, телефон и WhatsApp: <a href="tel:+972544441278" dir="ltr">054-444-1278</a>.</p>
+    <p class="upd">Обновлено: декабрь 2026</p>
+  </div>
+</dialog>
+<div class="toast" id="toast"><svg class="i"><use href="#i-check"/></svg><span data-t="toast">Заявка готова! Отправьте сообщение в открывшемся WhatsApp.</span></div>
+
+<script>
+const HE={n1:"מסלולים",n2:"למה אנחנו",n3:"השכרת חדר",n4:"שאלות",cta0:"להרשמה",
+pillb:"אשדוד",pill:"סטודיו הכושר של אלנה בוטובסקי",h1:"התחילו <span class=\"g\">את השינוי שלכם</span> כבר היום",
+lead:"TRX, יוגה אווירית, אימונים פונקציונליים, ספינינג ושחייה בסטודיו אחד. לנשים, לגברים ולילדים, בכל רמת כושר.",
+cta1:"להרשמה לאימון",cta2:"כל המסלולים",c1:"7 מסלולים",c2:"לכל המשפחה",c3:"מתאים למתחילים",fl1:"מרתון הרזיה",fl2:"ההרשמה פתוחה",
+m1:"פונקציונלי",m2:"ספינינג",m3:"שחייה",m4:"ילדים",
+d_k:"מסלולים",d_h:"מצאו את האימון שלכם",d_p:"כוח, גמישות, סיבולת או פשוט הנאה מתנועה: בסטודיו שלנו יש אימון לכל מטרה.",
+t1l:"לנשים · Fit Lab",t1p:"אימוני רצועות: מחזקים את כל הגוף, שורפים קלוריות ומשפרים את היציבה.",t2l:"מתאים גם למתחילים",t2p:"יוגה אווירית בערסלים: גוף חזק, גמישות וקלילות.",
+t3h:"פונקציונלי",t3p:"אימונים קבוצתיים לכל הגוף",t4h:"ספינינג",t4p:"אימון קרדיו על אופניים עם מוזיקה",t5h:"שחייה",t5p:"שיעורי שחייה למבוגרים ולילדים",t6h:"לילדים",t6p:"אימונים לילדים",
+t7h:"מרתון הרזיה",t7p:"תוכנית עם ליווי ומוטיבציה למי שרוצה לרדת במשקל. פרטים על המחזור הקרוב בוואטסאפ.",
+w_k:"למה אנחנו",w_h:"סטודיו שרוצים לחזור אליו",w1h:"הכול במקום אחד",w1p:"כוח, קרדיו, יוגה ושחייה בלי לחפש מקומות שונים.",w2h:"לכל המשפחה",w2p:"אימונים לנשים, לגברים ולילדים.",
+w3h:"אפשר מאפס",w3p:"לא צריך להיות ספורטאי כדי להתחיל.",w4h:"תוצאות אמיתיות",w4p:"כוח, גמישות, יציבה והרגשה טובה.",
+s1:"עוקבים אחרי הסטודיו בפייסבוק",s2:"מסלולי אימון",s3:"קבוצות: נשים, גברים, ילדים",
+g1:"חדר מפנק",g2:"מקלחת צמודה",r_k:"לבעלי מקצוע",r_h:"חדר להשכרה <span class=\"g\">לפי שעה</span>",r_p:"חדר נעים ומאובזר לגמרי בסניף Premium Body: הר נבו 9, רובע י״א, אשדוד. משלמים רק על השעות שעובדים.",
+rl1:"עיסוי",rl2:"מניקור",rl3:"פדיקור",rl4:"קוסמטיקה",f1:"שירותים ומקלחת צמודים בתוך החדר",f2:"מיטת טיפולים, עגלה, מדפים וכל מה שצריך",f3:"תשלום לפי שעה, בלי חוזים ארוכים",r_b:"לבדוק שעות פנויות",
+q_k:"שאלות",q_h:"שאלות נפוצות",q1:"אני מתחיל/ה בספורט. זה מתאים לי?",a1:"כן. הרבה מתחילים מאפס, והעומס מותאם לרמה שלך. יוגה אווירית, למשל, מתאימה גם למתחילים.",
+q2:"יש אימונים לילדים?",a2:"כן, יש בסטודיו אימונים לילדים ושיעורי שחייה. כתבו לנו את גיל הילד ונמליץ על קבוצה מתאימה.",
+q3:"כמה עולים האימונים?",a3:"המחיר תלוי במסלול, בסניף ובמספר האימונים. כתבו לנו בוואטסאפ ונשלח מחירים ומערכת שעות עדכניים.",
+q4:"איך שוכרים את החדר?",a4:"כתבו אילו ימים ושעות נוחים לכם ואיזה טיפול תעשו. נחזור אליכם לגבי זמינות ומחיר.",
+q5:"מה להביא לאימון?",a5:"בגדי ספורט נוחים, מים ומצב רוח טוב. לשחייה: בגד ים, כובע ומגבת.",
+fh:"להרשמה",fp:"השאירו פרטים ונחזור אליכם בוואטסאפ.",l1:"השם שלך",e1:"נא להזין שם",l2:"טלפון",e2:"נא להזין מספר תקין",l3:"מה מעניין אותך",
+o3:"אימונים פונקציונליים",o4:"ספינינג",o5:"שחייה",o6:"אימונים לילדים",o7:"מרתון הרזיה",o8:"השכרת חדר",send:"לשלוח",fs:"וואטסאפ ייפתח עם הודעה מוכנה",
+fin_h:"הצעד הראשון — <span class=\"g\">הכי חשוב</span>",fin_p:"התקשרו או כתבו לנו ונתאים מסלול למטרה שלכם.",fin_b1:"לכתוב בוואטסאפ",fin_b2:"להתקשר",
+ft1:"סטודיו כושר באשדוד: TRX, יוגה אווירית, אימונים פונקציונליים, ספינינג ושחייה.",ft2:"הסטודיו",ft3:"לבעלי מקצוע",ft4:"צור קשר",ft5:"אשדוד",demo:"גרסת הדגמה של האתר",n5:"סניפים",b_k:"סניפים",b_h:"שני סטודיו באשדוד",b_p:"בחרו את הקרוב אליכם. המחירים ומערכת השעות משתנים לפי סניף — בררו בוואטסאפ.",b1a:"הר נבו 9, אשדוד",b1t:"הסטודיו הראשי",b2a:"רחוב מפקורה 2, חוף הקשתות, אשדוד",b2t:"TRX לנשים",ft6:"הר נבו 9, אשדוד",ft7:"מפקורה 2, אשדוד",
+toast:"הפנייה מוכנה! שלחו את ההודעה בוואטסאפ שנפתח.",pb0:"אימוני כוח לנשים",pb1:"אימוני כוח לגברים",pb2:"אימוני כוח מעורבים",pb3:"אימוני כוח לילדים",pb4:"Strong Cycle",pb5:"בריכה",pb6:"שיעורי שחייה מגיל 4",pb7:"הידרותרפיה",pb8:"אקווה אירובי",pb9:"אקווה פילאטיס",pb10:"מתיחות",pb11:"פילאטיס",pb12:"אימון אישי",pb13:"השכרת חדר",fx0:"Yoga Fly",fx1:"יוגה וינייסה",fx2:"יוגה אשטנגה",fx3:"פילאטיס",fx4:"Trampo HIIT",fx5:"טבטה",fx6:"אימון פונקציונלי",fx7:"Sculpt",fx8:"אימוני כוח",fx9:"TRX",fx10:"מתיחות",b1b:"פתוח בשישי ובשבת",b2b:"לנשים בלבד",b1a:"הר נבו 9, רובע י״א, אשדוד",t1l:"Fit Lab · לנשים בלבד",t2l:"Fit Lab · מתאים גם למתחילות",t2p:"יוגה אווירית בערסלים. וגם וינייסה, אשטנגה, פילאטיס ומתיחות.",t3h:"אימוני כוח",t3p:"קבוצות נשים, גברים, מעורבות, פונקציונלי ואימונים אישיים",t4h:"Strong Cycle",t5h:"בריכה",t5p:"שחייה מגיל 4, אקווה אירובי, אקווה פילאטיס, הידרותרפיה",t6p:"אימוני כוח ושחייה מגיל 4",c1:"<bdi dir=\"ltr\">20+</bdi> מסלולים",s2:"מסלולים בשני סטודיו",s3:"סניפים באשדוד",lead:"אימוני כוח, TRX, יוגה אווירית, פילאטיס, Strong Cycle ובריכה עם אקווה אירובי. שני סטודיו באשדוד לנשים, לגברים ולילדים, בכל רמת כושר.",m1:"פילאטיס",m3:"בריכה",o3:"אימוני כוח",o9:"פילאטיס / מתיחות",o5:"בריכה ואקווה אירובי",o10:"אימון אישי",ft1:"שני סטודיו כושר באשדוד: כוח, TRX, יוגה, פילאטיס, Strong Cycle ובריכה.",b_p:"Premium Body — לכל המשפחה ועם בריכה. Fit Lab — סטודיו לנשים בלבד. מחירים ומערכת שעות בוואטסאפ.",q6:"אתם פתוחים בשישי ובשבת?",a6:"כן, סניף Premium Body ברובע י״א פתוח גם בשישי וגם בשבת.",q7:"יש אימונים לגברים?",a7:"כן, ב-Premium Body יש אימוני כוח לגברים וקבוצות מעורבות, בריכה ואימונים אישיים. Fit Lab הוא סטודיו לנשים בלבד.",skip:"דילוג לתוכן",cons:"שליחת הפנייה מהווה הסכמה ל",cons_l:"מדיניות הפרטיות",lg1:"מדיניות פרטיות",lg2:"הצהרת נגישות",pv_h:"מדיניות פרטיות",ac_h:"הצהרת נגישות",
+pv_b:`<p>האתר שייך לסטודיו הכושר Premium Body ו-Fit Lab (אלנה בוטובסקי, אשדוד). אנחנו שומרים על המידע שלכם ואוספים רק את מה שנדרש כדי לחזור אליכם.</p>
+<h3>איזה מידע אנחנו מקבלים</h3><ul><li>שם, טלפון והמסלול שבחרתם — רק אם מילאתם בעצמכם את טופס ההרשמה.</li><li>מידע שאתם כותבים לנו בוואטסאפ או בטלפון.</li></ul>
+<h3>איך זה עובד</h3><p>האתר לא שומר את פרטי הטופס. אחרי לחיצה על "לשלוח" נפתח וואטסאפ עם הודעה מוכנה, ואתם שולחים אותה בעצמכם. ההתכתבות בוואטסאפ כפופה לתנאים של WhatsApp ‏(Meta).</p>
+<h3>למה אנחנו משתמשים במידע</h3><p>רק כדי לחזור אליכם, לרשום אתכם לאימון או להשכרת החדר ולשלוח מחירים ומערכת שעות. איננו מוכרים או מעבירים את המידע לצד שלישי ולא שולחים פרסומות בלי הסכמתכם.</p>
+<h3>עוגיות (Cookies)</h3><p>האתר אינו משתמש בעוגיות, במערכות אנליטיקה או במעקב פרסומי.</p>
+<h3>הזכויות שלכם</h3><p>אפשר לבקש לעיין במידע, לתקן אותו או למחוק אותו. כתבו או התקשרו: <a href="tel:+972544441278" dir="ltr">054-444-1278</a>.</p>
+<p class="upd">עודכן: דצמבר 2026</p>`,
+ac_b:`<p>חשוב לנו שכל אחד יוכל להשתמש באתר, כולל אנשים עם מוגבלות. האתר נבנה בהתאם לתקן הישראלי ת״י 5568 (מבוסס WCAG 2.0, רמה AA).</p>
+<h3>מה נעשה באתר</h3><ul><li>שתי שפות — עברית ורוסית, עם כיווניות מימין לשמאל בעברית.</li><li>ניווט במקלדת (Tab) עם סימון ברור של הרכיב הנבחר, וקישור "דילוג לתוכן".</li><li>תוויות לשדות הטופס והודעות שגיאה.</li><li>טקסט חלופי לתמונות.</li><li>צבעים בניגודיות טובה והתאמה לטלפונים ולהגדלת התצוגה.</li><li>אם במכשיר מופעלת האפשרות "הפחתת תנועה", האנימציות באתר מבוטלות.</li></ul>
+<h3>מגבלות</h3><p>למרות מאמצינו, ייתכן שחלק מהרכיבים אינם נגישים במלואם. אם נתקלתם בבעיה, ספרו לנו ונשתדל לתקן אותה בהקדם.</p>
+<h3>נגישות הסטודיו</h3><p>לשאלות על הנגישות הפיזית של הסניפים או על צרכים מיוחדים באימון, התקשרו אלינו מראש.</p>
+<h3>רכזת נגישות</h3><p>אלנה בוטובסקי, טלפון ווואטסאפ: <a href="tel:+972544441278" dir="ltr">054-444-1278</a>.</p>
+<p class="upd">עודכן: דצמבר 2026</p>`};
+const RU={};document.querySelectorAll('[data-t]').forEach(e=>{if(!(e.dataset.t in RU))RU[e.dataset.t]=e.innerHTML});
+let cur='ru';
+function setLang(l){cur=l;const D=l==='he'?HE:RU;document.documentElement.lang=l;document.documentElement.dir=l==='he'?'rtl':'ltr';
+ document.querySelectorAll('[data-t]').forEach(e=>{if(D[e.dataset.t]!=null)e.innerHTML=D[e.dataset.t]});
+ document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+ document.querySelectorAll('[data-close]').forEach(b=>b.setAttribute('aria-label',l==='he'?'סגירה':'Закрыть'));
+ document.querySelectorAll('.qa.open .ans').forEach(a=>a.style.maxHeight=a.scrollHeight+'px');}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+const hdr=document.getElementById('hdr');addEventListener('scroll',()=>hdr.classList.toggle('s',scrollY>20),{passive:true});
+const mob=document.getElementById('mob');const bg=document.getElementById('burger');bg.onclick=()=>{const o=mob.classList.toggle('open');bg.setAttribute('aria-expanded',o)};
+mob.querySelectorAll('a').forEach(a=>a.onclick=()=>{mob.classList.remove('open');bg.setAttribute('aria-expanded','false')});
+document.querySelectorAll('.qa button').forEach(b=>b.onclick=()=>{const q=b.parentElement,a=q.querySelector('.ans'),o=q.classList.contains('open');
+ document.querySelectorAll('.qa').forEach(x=>{x.classList.remove('open');x.querySelector('.ans').style.maxHeight=0});
+ if(!o){q.classList.add('open');a.style.maxHeight=a.scrollHeight+'px'}});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+document.getElementById('contact').onsubmit=e=>{e.preventDefault();
+ const nm=document.getElementById('nm'),ph=document.getElementById('ph'),sv=document.getElementById('sv');
+ const okN=nm.value.trim().length>1,okP=ph.value.replace(/\D/g,'').length>=9;
+ document.getElementById('fn').classList.toggle('err',!okN);document.getElementById('fph').classList.toggle('err',!okP);
+ if(!okN||!okP)return;
+ const t=cur==='he'?`שלום! אני ${nm.value.trim()}. מתעניין/ת ב: ${sv.value}. טלפון: ${ph.value}`:`Здравствуйте! Меня зовут ${nm.value.trim()}. Интересует: ${sv.value}. Телефон: ${ph.value}`;
+ const tt=document.getElementById('toast');tt.classList.add('show');setTimeout(()=>tt.classList.remove('show'),4500);
+ window.open('https://wa.me/972544441278?text='+encodeURIComponent(t),'_blank');e.target.reset();};
+
+document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.open).showModal());
+document.querySelectorAll('dialog.lg').forEach(d=>{d.querySelector('[data-close]').onclick=()=>d.close();d.addEventListener('click',e=>{if(e.target===d)d.close()})});
+['nm','ph'].forEach(id=>document.getElementById(id).addEventListener('input',function(){this.parentElement.classList.remove('err')}));
+</script>
+</body>
+</html>
